@@ -30,11 +30,11 @@ from matplotlib.ticker import FuncFormatter, NullLocator
 try:  # package import
     from .descriptive_stats import retention_summary
     from .load_data import CONTROL, GROUPS, TREATMENT, load_data
-    from .stats_tests import srm_chisquare
+    from .stats_tests import bootstrap_diff_proportions, srm_chisquare
 except ImportError:  # direct execution
     from descriptive_stats import retention_summary
     from load_data import CONTROL, GROUPS, TREATMENT, load_data
-    from stats_tests import srm_chisquare
+    from stats_tests import bootstrap_diff_proportions, srm_chisquare
 
 
 FIGURES_DIR = ROOT / "figures"
@@ -392,6 +392,130 @@ def plot_gamerounds_distribution(df, out_path: Path | None = None) -> Path:
         return _save(fig, out_path)
 
 
+def plot_bootstrap_diff(
+    df,
+    out_path: Path | None = None,
+    *,
+    n_boot: int = 10_000,
+    seed: int = 42,
+    alpha: float = 0.05,
+) -> Path:
+    """Figure 3: bootstrap distributions of the retention-rate differences (pp)."""
+    out_path = Path(out_path) if out_path is not None else FIGURES_DIR / "03_bootstrap_diff.png"
+    display = {"retention_1": "1 日留存 · retention_1", "retention_7": "7 日留存 · retention_7"}
+    colors = {"retention_1": "#4C78A8", "retention_7": "#7A5195"}
+    panels: dict[str, dict[str, Any]] = {}
+    for outcome in ("retention_1", "retention_7"):
+        s30 = df.loc[df["version"] == CONTROL, outcome]
+        s40 = df.loc[df["version"] == TREATMENT, outcome]
+        panels[outcome] = bootstrap_diff_proportions(
+            int(s40.sum()),
+            int(s40.size),
+            int(s30.sum()),
+            int(s30.size),
+            n_boot=n_boot,
+            seed=seed,
+            alpha=alpha,
+            return_draws=True,
+        )
+    bins_pp = np.arange(-2.05, 0.81, 0.05)
+    with plt.rc_context(RC):
+        fig, axes = plt.subplots(1, 2, figsize=(12.4, 6.0), sharex=True)
+        for ax, outcome in zip(axes, ("retention_1", "retention_7")):
+            b = panels[outcome]
+            draws_pp = np.asarray(b["draws"]) * 100
+            lo_pp, hi_pp = b["ci_low_pp"], b["ci_high_pp"]
+            obs_pp = b["diff_pp"]
+            ax.axvspan(lo_pp, hi_pp, color=colors[outcome], alpha=0.13, linewidth=0, zorder=1)
+            counts, _, _ = ax.hist(
+                draws_pp,
+                bins=bins_pp,
+                color=colors[outcome],
+                edgecolor="white",
+                linewidth=0.35,
+                alpha=0.9,
+                zorder=3,
+            )
+            ax.set_ylim(0, float(counts.max()) * 1.62)
+            ax.axvline(0, color="#1F1F1F", linestyle="--", linewidth=1.6, zorder=5)
+            ax.axvline(
+                lo_pp,
+                color="#3B3B3B",
+                linestyle=":",
+                linewidth=1.6,
+                zorder=6,
+            )
+            ax.axvline(
+                hi_pp,
+                color="#3B3B3B",
+                linestyle=":",
+                linewidth=1.6,
+                zorder=6,
+            )
+            ax.axvline(obs_pp, color="#C0392B", linestyle="-", linewidth=2.0, zorder=7)
+            ax.set_title(display[outcome], fontsize=13.5, pad=10)
+            ax.set_xlabel("留存率差（pp，gate_40 − gate_30）", fontsize=11, labelpad=8)
+            ax.set_xlim(-2.05, 0.8)
+            ax.set_xticks([-2, -1.5, -1, -0.5, 0, 0.5])
+            ax.grid(axis="y", color="#D9D9D9", linewidth=0.8, alpha=0.75, zorder=0)
+            ax.set_axisbelow(True)
+            ax.spines[["top", "right"]].set_visible(False)
+            ax.tick_params(axis="y", labelsize=10)
+            crosses = bool(lo_pp < 0 < hi_pp)
+            feasibility = "CI 跨 0" if crosses else "CI 不含 0"
+            ax.text(
+                0.022,
+                0.972,
+                f"95% 百分位 CI：[{lo_pp:.3f}, {hi_pp:+.3f}] pp\n"
+                f"{feasibility} · bootstrap 均值 {b['boot_mean_pp']:.3f} pp\n"
+                f"P(diff > 0) = {b['prob_diff_gt_zero'] * 100:.2f}%",
+                transform=ax.transAxes,
+                ha="left",
+                va="top",
+                fontsize=9.8,
+                linespacing=1.5,
+                bbox=dict(boxstyle="round,pad=0.42", facecolor="#FFF8EC", edgecolor="#D9A55B"),
+                zorder=10,
+            )
+        axes[0].set_ylabel("bootstrap 重采样次数")
+        axes[0].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}"))
+        handles = [
+            Patch(facecolor=colors["retention_1"], edgecolor="none", label=f"1 日 bootstrap 分布（{n_boot:,} 次）"),
+            Patch(facecolor=colors["retention_7"], edgecolor="none", label=f"7 日 bootstrap 分布（{n_boot:,} 次）"),
+            Patch(facecolor="#C7D6E4", alpha=0.8, edgecolor="none", label="95% 百分位 CI 区间"),
+            Line2D([0], [0], color="#C0392B", lw=2.0, label="观测差值（点估计）"),
+            Line2D([0], [0], color="#3B3B3B", linestyle=":", lw=1.6, label="CI 的 2.5% / 97.5% 分位点"),
+            Line2D([0], [0], color="#1F1F1F", linestyle="--", lw=1.6, label="0 = 无差异"),
+        ]
+        fig.suptitle(
+            f"图 3｜{n_boot:,} 次 bootstrap：留存率差（gate_40 − gate_30）的抽样分布",
+            fontsize=15.2,
+            fontweight="bold",
+            y=0.985,
+        )
+        fig.legend(
+            handles=handles,
+            loc="upper center",
+            bbox_to_anchor=(0.5, 0.945),
+            ncol=3,
+            frameon=False,
+            fontsize=9.3,
+            columnspacing=1.4,
+            handlelength=1.9,
+        )
+        fig.text(
+            0.5,
+            0.015,
+            "每组按原样本量有放回重采样；对 0/1 数据，成功数 ~ Binomial(n, p_hat) 与逐条重采样同分布。"
+            "固定种子 42，百分位法取 2.5%/97.5%；bootstrap 用于 CI 交叉验证，双侧 p 值来自解析 z 检验。",
+            ha="center",
+            fontsize=9.0,
+            color="#444444",
+        )
+        fig.tight_layout(rect=(0, 0.065, 1, 0.865))
+        return _save(fig, out_path)
+
+
 def make_phase2_figures(df=None, output_dir: Path | None = None) -> list[Path]:
     if df is None:
         df = load_data()
@@ -404,8 +528,29 @@ def make_phase2_figures(df=None, output_dir: Path | None = None) -> list[Path]:
     ]
 
 
+def make_bootstrap_figure(
+    df=None, output_dir: Path | None = None, *, n_boot: int = 10_000, seed: int = 42
+) -> Path:
+    if df is None:
+        df = load_data()
+    out_dir = Path(output_dir) if output_dir is not None else FIGURES_DIR
+    return plot_bootstrap_diff(
+        df, out_dir / "03_bootstrap_diff.png", n_boot=n_boot, seed=seed
+    )
+
+
+def make_all_figures(
+    df=None, output_dir: Path | None = None, *, n_boot: int = 10_000, seed: int = 42
+) -> list[Path]:
+    if df is None:
+        df = load_data()
+    paths = make_phase2_figures(df, output_dir)
+    paths.append(make_bootstrap_figure(df, output_dir, n_boot=n_boot, seed=seed))
+    return paths
+
+
 def main() -> None:
-    paths = make_phase2_figures()
+    paths = make_all_figures()
     for p in paths:
         print(f"[saved] {p} ({Path(p).stat().st_size:,} bytes)")
 
