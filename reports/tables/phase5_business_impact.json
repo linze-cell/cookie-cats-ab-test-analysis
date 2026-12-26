@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "population": 100000,
+    "n_players": 90189,
+    "effect_direction": "gate_40 minus gate_30",
+    "note": "per-population counts are arithmetic extrapolations from randomized-group rates, not forecasts; no revenue/payment data available",
+    "alpha_family": 0.05,
+    "n_boot": 10000,
+    "seed": 42
+  },
+  "retention_7": {
+    "population": 100000,
+    "direction": "positive extra_retained = gate_30 retains more players than gate_40",
+    "diff_pp_gate40_minus_gate30": -0.8201298315205913,
+    "extra_retained_if_gate30_instead_of_gate40": {
+      "point": 820.1298315205913,
+      "ci95_wald": [
+        312.104421152628,
+        1328.1552418885547
+      ],
+      "ci95_bootstrap": [
+        316.6376715308841,
+        1331.3370877626442
+      ]
+    },
+    "gate40_minus_gate30_retained": {
+      "point": -820.1298315205913,
+      "ci95_wald": [
+        -1328.1552418885547,
+        -312.104421152628
+      ],
+      "ci95_bootstrap": [
+        -1331.3370877626442,
+        -316.6376715308841
+      ]
+    },
+    "retained_players_per_population": {
+      "gate_30": 19020.13422818792,
+      "gate_40": 18200.004396667326
+    },
+    "relative_lift_gate40_vs_gate30_pct": -4.311903489646016,
+    "relative_extra_retained_gate30_vs_gate40_pct": 4.506206776910271,
+    "bonferroni_significant": true,
+    "note": "arithmetic translation of the observed effect; CI only reflects sampling uncertainty, not external validity"
+  },
+  "retention_1": {
+    "population": 100000,
+    "direction": "positive extra_retained = gate_30 retains more players than gate_40",
+    "diff_pp_gate40_minus_gate30": -0.5905169787341458,
+    "extra_retained_if_gate30_instead_of_gate40": {
+      "point": 590.5169787341458,
+      "ci95_wald": [
+        -58.20998747623034,
+        1239.243944944522
+      ],
+      "ci95_bootstrap": [
+        -56.67764505645625,
+        1237.30854394919
+      ]
+    },
+    "gate40_minus_gate30_retained": {
+      "point": -590.5169787341458,
+      "ci95_wald": [
+        -1239.243944944522,
+        58.20998747623034
+      ],
+      "ci95_bootstrap": [
+        -1237.30854394919,
+        56.67764505645625
+      ]
+    },
+    "retained_players_per_population": {
+      "gate_30": 44818.791946308724,
+      "gate_40": 44228.27496757458
+    },
+    "relative_lift_gate40_vs_gate30_pct": -1.317565585974659,
+    "relative_extra_retained_gate30_vs_gate40_pct": 1.3351571571965648,
+    "bonferroni_significant": false,
+    "note": "arithmetic translation of the observed effect; CI only reflects sampling uncertainty, not external validity"
+  },
+  "power_mde": {
+    "method": "statsmodels.stats.proportion.power_proportions_2indep; two-sided two-proportion z test; actual arm sizes; cross-check NormalIndPower on Cohen's h",
+    "alpha_family": 0.05,
+    "bonferroni_alpha_per_test": 0.025,
+    "target_power": 0.8,
+    "note": "MDE assumes the observed control rate and actual n; achieved power at the observed diff is a post-hoc design diagnostic, not new evidence",
+    "outcomes": {
+      "retention_1": {
+        "p_control": 0.4481879194630872,
+        "p_treatment": 0.44228274967574577,
+        "observed_diff": -0.005905169787341458,
+        "observed_diff_pp": -0.5905169787341458,
+        "n_control": 44700,
+        "n_treatment": 45489,
+        "target_power": 0.8,
+        "by_alpha": {
+          "family_alpha_0_05": {
+            "alpha": 0.05,
+            "target_power": 0.8,
+            "p_control": 0.4481879194630872,
+            "n_treatment": 45489,
+            "n_control": 44700,
+            "direction": "treatment lower than control (negative difference)",
+            "mde_diff": -0.009269376769738236,
+            "mde_pp": 0.9269376769738236,
+            "p_treatment_at_mde": 0.438918542693349,
+            "relative_mde_pct": -2.0681897854013136,
+            "normal_approx_mde_pp": 0.9287071236860567,
+            "normal_approx_note": "NormalIndPower on Cohen's h using average arm size; cross-check only",
+            "achieved_power_at_observed_diff": 0.4302850916359322
+          },
+          "bonferroni_alpha_0_025": {
+            "alpha": 0.025,
+            "target_power": 0.8,
+            "p_control": 0.4481879194630872,
+            "n_treatment": 45489,
+            "n_control": 44700,
+            "direction": "treatment lower than control (negative difference)",
+            "mde_diff": -0.0101994493979184,
+            "mde_pp": 1.01994493979184,
+            "p_treatment_at_mde": 0.43798847006516883,
+            "relative_mde_pct": -2.275708236432827,
+            "normal_approx_mde_pp": 1.022139573902081,
+            "normal_approx_note": "NormalIndPower on Cohen's h using average arm size; cross-check only",
+            "achieved_power_at_observed_diff": 0.32374919283870507
+          }
+        }
+      },
+      "retention_7": {
+        "p_control": 0.19020134228187918,
+        "p_treatment": 0.18200004396667327,
+        "observed_diff": -0.008201298315205913,
+        "observed_diff_pp": -0.8201298315205913,
+        "n_control": 44700,
+        "n_treatment": 45489,
+        "target_power": 0.8,
+        "by_alpha": {
+          "family_alpha_0_05": {
+            "alpha": 0.05,
+            "target_power": 0.8,
+            "p_control": 0.19020134228187918,
+            "n_treatment": 45489,
+            "n_control": 44700,
+            "direction": "treatment lower than control (negative difference)",
+            "mde_diff": -0.007268328355821742,
+            "mde_pp": 0.7268328355821742,
+            "p_treatment_at_mde": 0.18293301392605743,
+            "relative_mde_pct": -3.821386467951445,
+            "normal_approx_mde_pp": 0.7375865763297379,
+            "normal_approx_note": "NormalIndPower on Cohen's h using average arm size; cross-check only",
+            "achieved_power_at_observed_diff": 0.8857599834252188
+          },
+          "bonferroni_alpha_0_025": {
+            "alpha": 0.025,
+            "target_power": 0.8,
+            "p_control": 0.19020134228187918,
+            "n_treatment": 45489,
+            "n_control": 44700,
+            "direction": "treatment lower than control (negative difference)",
+            "mde_diff": -0.007992441498945723,
+            "mde_pp": 0.7992441498945723,
+            "p_treatment_at_mde": 0.18220890078293345,
+            "relative_mde_pct": -4.2020952129248865,
+            "normal_approx_mde_pp": 0.812308604559428,
+            "normal_approx_note": "NormalIndPower on Cohen's h using average arm size; cross-check only",
+            "achieved_power_at_observed_diff": 0.8219626008957868
+          }
+        }
+      }
+    },
+    "sample_size_planning_alpha_0_05_power_0_80": {
+      "observed_effect_0_8201pp": {
+        "p_control": 0.19020134228187918,
+        "assumed_diff": -0.008201298315205913,
+        "alpha": 0.05,
+        "target_power": 0.8,
+        "n_treatment": 35659,
+        "n_control": 35041,
+        "total": 70700,
+        "note": "expected-direction power calculation with the observed control/treatment size ratio; rounded up to whole players"
+      },
+      "smaller_effect_0_5pp": {
+        "p_control": 0.19020134228187918,
+        "assumed_diff": -0.005,
+        "alpha": 0.05,
+        "target_power": 0.8,
+        "n_treatment": 96578,
+        "n_control": 94903,
+        "total": 191481,
+        "note": "expected-direction power calculation with the observed control/treatment size ratio; rounded up to whole players"
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 > **个人项目 · 开源项目复现与改进**。参考 [DataCamp project 184](https://www.datacamp.com/projects/184) 与 [ryanschaub/Mobile-Games-A-B-Testing-with-Cookie-Cats](https://github.com/ryanschaub/Mobile-Games-A-B-Testing-with-Cookie-Cats) 的实现思路，代码与文档全部自写；不直接搬运参考 notebook 的代码。
 
-**状态：进行中（阶段 0–4 已完成）** —— 90,189 行无缺失、`userid` 唯一；分组 44,700 vs 45,489，SRM 卡方 p=0.0086（轻微失衡，已记入局限）。主检验完成：**7 日留存 19.02% → 18.20%（−0.8201pp，z=3.1644，p=0.001554，95% CI −1.3282~−0.3121pp）显著下降，Bonferroni 校正后仍显著；1 日留存 44.82% → 44.23%（−0.5905pp，p=0.07441，CI 跨 0）未发现显著差异**。10,000 次 bootstrap（seed=42）、卡方、Wald/Newcombe CI 交叉验证一致。局数：均值 51.87、中位数 16、最大 49,854；全量 Mann-Whitney U 双侧 p=0.05021，截尾后 p=0.036~0.049 但秩效应量仅约 −0.008，信号边界且不稳健；均值差与 0 局占比均不显著。业务建议、完整报告、notebook 与简历将按清单继续补齐，本页亮点数字以自己实跑结果为准。
+**状态：进行中（阶段 0–5 已完成）** —— 90,189 行无缺失、`userid` 唯一；分组 44,700 vs 45,489，SRM 卡方 p=0.0086（轻微失衡，已记入局限）。主检验完成：**7 日留存 19.02% → 18.20%（−0.8201pp，z=3.1644，p=0.001554，95% CI −1.3282~−0.3121pp）显著下降，Bonferroni 校正后仍显著；1 日留存 44.82% → 44.23%（−0.5905pp，p=0.07441，CI 跨 0）未发现显著差异**。10,000 次 bootstrap（seed=42）、卡方、Wald/Newcombe CI 交叉验证一致。局数：均值 51.87、中位数 16、最大 49,854；全量 Mann-Whitney U 双侧 p=0.05021，截尾后 p=0.036~0.049 但秩效应量仅约 −0.008，信号边界且不稳健；均值差与 0 局占比均不显著。业务换算：保持 Lv30 相对 Lv40 每 10 万新玩家约多留住 **820 名 7 日留存用户**（95% CI 约 312–1,328），**建议维持 Lv30**；MDE/功效与局限见阶段 5 报告。完整报告、notebook、docs、README 定稿与简历将按清单继续补齐，本页亮点数字以自己实跑结果为准。
 
 ## 项目问题
 
@@ -22,7 +22,7 @@ Cookie Cats 是一款手游。实验把首个「体力门」从第 30 关（`gat
 - [x] 阶段 2：描述统计与可视化（[描述统计报告](reports/02_descriptive_stats.md)）
 - [x] 阶段 3：留存主检验（z 检验、卡方、CI、效应量、bootstrap、Bonferroni）（[主检验报告](reports/03_retention_tests.md)）
 - [x] 阶段 4：局数指标、异常值敏感性与 Mann-Whitney U（[局数分析报告](reports/04_gamerounds_tests.md)）
-- [ ] 阶段 5：业务建议与局限
+- [x] 阶段 5：业务建议与局限（[业务建议报告](reports/05_business_recommendations.md)）
 - [ ] 阶段 6：完整报告、notebook、README 定稿与验收
 - [ ] 阶段 7：简历与面试准备
 
