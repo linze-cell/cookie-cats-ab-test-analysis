@@ -258,11 +258,20 @@ def build_power_report(
 
 
 def build_business_report(
-    df=None, *, population: int = 100_000, n_boot: int = 10_000, seed: int = 42
+    df=None,
+    *,
+    population: int = 100_000,
+    n_boot: int = 10_000,
+    seed: int = 42,
+    retention_results: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     if df is None:
         df = load_data()
-    retention = analyze_retention(df, n_boot=n_boot, seed=seed)
+    retention = (
+        retention_results
+        if retention_results is not None
+        else analyze_retention(df, n_boot=n_boot, seed=seed)
+    )
     return {
         "meta": {
             "population": int(population),
@@ -290,7 +299,7 @@ def main() -> None:
     if args.json_out:
         out = args.json_out if args.json_out.is_absolute() else ROOT / args.json_out
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(text + "\n", encoding="utf-8")
+        out.write_text(text + "\n", encoding="utf-8", newline="\n")
         print(f"\n[saved] {out}", file=__import__("sys").stderr)
 
 

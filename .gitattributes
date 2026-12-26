@@ -9,3 +9,4 @@
 *.md text eol=lf
 *.ipynb text eol=lf
 *.txt text eol=lf
+*.json text eol=lf

@@ -140,7 +140,7 @@ def main() -> None:
     if args.json_out:
         out = args.json_out if args.json_out.is_absolute() else ROOT / args.json_out
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(text + "\n", encoding="utf-8")
+        out.write_text(text + "\n", encoding="utf-8", newline="\n")
         print(f"\n[saved] {out}", file=__import__("sys").stderr)
 
 

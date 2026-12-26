@@ -141,7 +141,41 @@
     "expected_share_pct": [
       50.0,
       50.0
-    ]
+    ],
+    "cohens_w": 0.008748295246648705,
+    "standardized_residuals": [
+      -1.8577412292359003,
+      1.8577412292359003
+    ],
+    "share_wilson_95ci": [
+      {
+        "lower": 0.49236305093931654,
+        "upper": 0.4988890264180619,
+        "lower_pct": 49.236305093931655,
+        "upper_pct": 49.88890264180619
+      },
+      {
+        "lower": 0.501110973581938,
+        "upper": 0.5076369490606835,
+        "lower_pct": 50.1110973581938,
+        "upper_pct": 50.763694906068345
+      }
+    ],
+    "effect_size_note": "Cohen's w = sqrt(chi2/n); standardized residual (O-E)/sqrt(E); Wilson CI is for each group's observed allocation share",
+    "share_wilson_95ci_by_group": {
+      "gate_30": {
+        "lower": 0.49236305093931654,
+        "upper": 0.4988890264180619,
+        "lower_pct": 49.236305093931655,
+        "upper_pct": 49.88890264180619
+      },
+      "gate_40": {
+        "lower": 0.501110973581938,
+        "upper": 0.5076369490606835,
+        "lower_pct": 50.1110973581938,
+        "upper_pct": 50.763694906068345
+      }
+    }
   },
   "checks": {
     "shape_is_90189_by_5": true,

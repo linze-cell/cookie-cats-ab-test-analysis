@@ -36,8 +36,19 @@ def srm_chisquare(
     if np.any(obs < 0) or np.any(ratio < 0) or ratio.sum() <= 0:
         raise ValueError("观测人数与期望比例必须非负，且比例和为正")
     n = int(obs.sum())
+    if n <= 0:
+        raise ValueError("观测人数之和必须为正")
     expected = ratio / ratio.sum() * n
     result = chisquare(f_obs=obs, f_exp=expected)
+    share_ci = []
+    for o in obs:
+        lo, hi = proportion_confint(int(o), n, alpha=0.05, method="wilson")
+        share_ci.append({
+            "lower": float(lo),
+            "upper": float(hi),
+            "lower_pct": float(lo * 100),
+            "upper_pct": float(hi * 100),
+        })
     return {
         "test": "chi-square goodness-of-fit (SRM)",
         "chi2": float(result.statistic),
@@ -48,6 +59,12 @@ def srm_chisquare(
         "expected": [float(x) for x in expected],
         "observed_share_pct": [float(x) for x in obs / n * 100],
         "expected_share_pct": [float(x) for x in ratio / ratio.sum() * 100],
+        "cohens_w": float(np.sqrt(result.statistic / n)),
+        "standardized_residuals": [
+            float((o - e) / np.sqrt(e)) for o, e in zip(obs, expected)
+        ],
+        "share_wilson_95ci": share_ci,
+        "effect_size_note": "Cohen's w = sqrt(chi2/n); standardized residual (O-E)/sqrt(E); Wilson CI is for each group's observed allocation share",
     }
 
 

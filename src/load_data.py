@@ -102,6 +102,10 @@ def audit_data(df: pd.DataFrame, *, path: Path = DATA_PATH) -> dict[str, Any]:
     n30, n40 = int(version_counts[CONTROL]), int(version_counts[TREATMENT])
     shares = version_counts / n_rows * 100
     srm = srm_chisquare([n30, n40])
+    srm["share_wilson_95ci_by_group"] = {
+        CONTROL: srm["share_wilson_95ci"][0],
+        TREATMENT: srm["share_wilson_95ci"][1],
+    }
     max_row = df.loc[df["sum_gamerounds"].idxmax()]
     return {
         "file": {
@@ -190,7 +194,7 @@ def main() -> None:
     if args.json_out:
         out = args.json_out if args.json_out.is_absolute() else ROOT / args.json_out
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(text + "\n", encoding="utf-8")
+        out.write_text(text + "\n", encoding="utf-8", newline="\n")
         print(f"\n[saved] {out}", file=__import__("sys").stderr)
     if not audit["all_checks_passed"]:
         failed = [k for k, v in audit["checks"].items() if not v]
