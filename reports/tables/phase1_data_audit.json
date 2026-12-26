@@ -1,0 +1,159 @@
+{
+  "file": {
+    "path": "data/cookie_cats.csv",
+    "bytes": 2707297,
+    "sha256": "5ab54d761fbddcd50de7b88e4eaf7837cba4569474f50c043a4d17ee342c46bd"
+  },
+  "shape": {
+    "rows": 90189,
+    "columns": 5
+  },
+  "columns": [
+    "userid",
+    "version",
+    "sum_gamerounds",
+    "retention_1",
+    "retention_7"
+  ],
+  "dtypes": {
+    "userid": "int64",
+    "version": "str",
+    "sum_gamerounds": "int64",
+    "retention_1": "bool",
+    "retention_7": "bool"
+  },
+  "head": [
+    {
+      "userid": 116,
+      "version": "gate_30",
+      "sum_gamerounds": 3,
+      "retention_1": false,
+      "retention_7": false
+    },
+    {
+      "userid": 337,
+      "version": "gate_30",
+      "sum_gamerounds": 38,
+      "retention_1": true,
+      "retention_7": false
+    },
+    {
+      "userid": 377,
+      "version": "gate_40",
+      "sum_gamerounds": 165,
+      "retention_1": true,
+      "retention_7": false
+    },
+    {
+      "userid": 483,
+      "version": "gate_40",
+      "sum_gamerounds": 1,
+      "retention_1": false,
+      "retention_7": false
+    },
+    {
+      "userid": 488,
+      "version": "gate_40",
+      "sum_gamerounds": 179,
+      "retention_1": true,
+      "retention_7": true
+    }
+  ],
+  "missing": {
+    "userid": 0,
+    "version": 0,
+    "sum_gamerounds": 0,
+    "retention_1": 0,
+    "retention_7": 0
+  },
+  "missing_total": 0,
+  "duplicates": {
+    "n_userid": 90189,
+    "duplicate_userid_rows": 0,
+    "duplicate_full_rows": 0
+  },
+  "version": {
+    "valid_levels": [
+      "gate_30",
+      "gate_40"
+    ],
+    "observed_levels": [
+      "gate_30",
+      "gate_40"
+    ],
+    "counts": {
+      "gate_30": 44700,
+      "gate_40": 45489
+    },
+    "share_pct": {
+      "gate_30": 49.56258523766757,
+      "gate_40": 50.43741476233243
+    },
+    "count_gap_gate_40_minus_gate_30": 789,
+    "share_gap_pp": 0.874829524664861,
+    "each_share_minus_50_pp": {
+      "gate_30": -0.4374147623324305,
+      "gate_40": 0.4374147623324305
+    }
+  },
+  "retention_1": {
+    "dtype_is_bool": true,
+    "n_true": 40153,
+    "n_false": 50036
+  },
+  "retention_7": {
+    "dtype_is_bool": true,
+    "n_true": 16781,
+    "n_false": 73408
+  },
+  "sum_gamerounds": {
+    "dtype_is_integer": true,
+    "min": 0,
+    "max": 49854,
+    "negative_count": 0,
+    "non_integer_count": 0,
+    "zero_count": 3994,
+    "over_1000_count": 116,
+    "max_row": {
+      "userid": 6390605,
+      "version": "gate_30",
+      "sum_gamerounds": 49854
+    }
+  },
+  "srm": {
+    "test": "chi-square goodness-of-fit (SRM)",
+    "chi2": 6.9024049496058275,
+    "dof": 1,
+    "p_value": 0.008607987810836262,
+    "n": 90189,
+    "observed": [
+      44700,
+      45489
+    ],
+    "expected": [
+      45094.5,
+      45094.5
+    ],
+    "observed_share_pct": [
+      49.56258523766757,
+      50.43741476233243
+    ],
+    "expected_share_pct": [
+      50.0,
+      50.0
+    ]
+  },
+  "checks": {
+    "shape_is_90189_by_5": true,
+    "columns_exact": true,
+    "no_missing_values": true,
+    "userid_is_integer": true,
+    "userid_unique": true,
+    "no_full_row_duplicates": true,
+    "version_has_only_gate_30_and_gate_40": true,
+    "retention_1_is_bool": true,
+    "retention_7_is_bool": true,
+    "sum_gamerounds_nonnegative_integer": true
+  },
+  "all_checks_passed": true
+}
