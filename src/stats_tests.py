@@ -10,6 +10,7 @@ from typing import Any, Sequence
 
 import numpy as np
 from scipy.stats import chisquare
+from statsmodels.stats.proportion import proportion_confint
 
 
 def srm_chisquare(
@@ -42,4 +43,26 @@ def srm_chisquare(
         "expected": [float(x) for x in expected],
         "observed_share_pct": [float(x) for x in obs / n * 100],
         "expected_share_pct": [float(x) for x in ratio / ratio.sum() * 100],
+    }
+
+
+def wilson_interval(successes: int, n: int, alpha: float = 0.05) -> dict[str, Any]:
+    """Wilson score interval for one binomial proportion.
+
+    用于阶段 2 的分组留存率误差棒（描述性单组区间）。它的覆盖率在大样本/
+    小样本下都比 Wald 区间稳；它不是两组差值的置信区间。
+    """
+    if n <= 0 or not (0 <= successes <= n):
+        raise ValueError("要求 n > 0 且 0 <= successes <= n")
+    if not (0 < alpha < 1):
+        raise ValueError("alpha 必须在 (0, 1) 内")
+    lo, hi = proportion_confint(successes, n, alpha=alpha, method="wilson")
+    return {
+        "method": "wilson",
+        "alpha": float(alpha),
+        "successes": int(successes),
+        "n": int(n),
+        "rate": float(successes / n),
+        "lower": float(lo),
+        "upper": float(hi),
     }

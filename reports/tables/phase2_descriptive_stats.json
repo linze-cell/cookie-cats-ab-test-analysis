@@ -1,0 +1,154 @@
+{
+  "n_players": 90189,
+  "retention": {
+    "retention_1": {
+      "outcome": "retention_1",
+      "alpha": 0.05,
+      "ci_method": "Wilson score interval per group (descriptive; not a difference CI)",
+      "groups": {
+        "gate_30": {
+          "n": 44700,
+          "successes": 20034,
+          "failures": 24666,
+          "rate": 0.4481879194630872,
+          "rate_pct": 44.81879194630872,
+          "wilson_lo": 0.44358236514774474,
+          "wilson_hi": 0.45280237833639625,
+          "wilson_lo_pct": 44.358236514774475,
+          "wilson_hi_pct": 45.280237833639625
+        },
+        "gate_40": {
+          "n": 45489,
+          "successes": 20119,
+          "failures": 25370,
+          "rate": 0.44228274967574577,
+          "rate_pct": 44.22827496757458,
+          "wilson_lo": 0.43772374727049607,
+          "wilson_hi": 0.44685149948007,
+          "wilson_lo_pct": 43.77237472704961,
+          "wilson_hi_pct": 44.685149948007
+        }
+      },
+      "diff_treatment_minus_control": -0.005905169787341458,
+      "diff_pp": -0.5905169787341458,
+      "relative_lift_pct": -1.317565585974659
+    },
+    "retention_7": {
+      "outcome": "retention_7",
+      "alpha": 0.05,
+      "ci_method": "Wilson score interval per group (descriptive; not a difference CI)",
+      "groups": {
+        "gate_30": {
+          "n": 44700,
+          "successes": 8502,
+          "failures": 36198,
+          "rate": 0.19020134228187918,
+          "rate_pct": 19.020134228187917,
+          "wilson_lo": 0.18658979684366292,
+          "wilson_hi": 0.19386613051747012,
+          "wilson_lo_pct": 18.65897968436629,
+          "wilson_hi_pct": 19.386613051747013
+        },
+        "gate_40": {
+          "n": 45489,
+          "successes": 8279,
+          "failures": 37210,
+          "rate": 0.18200004396667327,
+          "rate_pct": 18.200004396667328,
+          "wilson_lo": 0.17848120097823003,
+          "wilson_hi": 0.18557259139286594,
+          "wilson_lo_pct": 17.848120097823003,
+          "wilson_hi_pct": 18.557259139286593
+        }
+      },
+      "diff_treatment_minus_control": -0.008201298315205913,
+      "diff_pp": -0.8201298315205913,
+      "relative_lift_pct": -4.311903489646016
+    }
+  },
+  "gamerounds": {
+    "groups": {
+      "gate_30": {
+        "n": 44700,
+        "mean": 52.45626398210291,
+        "std": 256.7164231160407,
+        "min": 0.0,
+        "p25": 5.0,
+        "median": 17.0,
+        "p75": 50.0,
+        "iqr": 45.0,
+        "max": 49854.0,
+        "total_rounds": 2344795,
+        "zero_count": 1937,
+        "zero_share_pct": 4.333333333333334,
+        "over_1000_count": 53,
+        "over_1000_share_pct": 0.1185682326621924,
+        "max_row": {
+          "userid": 6390605,
+          "version": "gate_30",
+          "sum_gamerounds": 49854,
+          "retention_1": false,
+          "retention_7": true
+        }
+      },
+      "gate_40": {
+        "n": 45489,
+        "mean": 51.29877552814966,
+        "std": 103.29441621652788,
+        "min": 0.0,
+        "p25": 5.0,
+        "median": 16.0,
+        "p75": 52.0,
+        "iqr": 47.0,
+        "max": 2640.0,
+        "total_rounds": 2333530,
+        "zero_count": 2057,
+        "zero_share_pct": 4.521972344962518,
+        "over_1000_count": 63,
+        "over_1000_share_pct": 0.1384950207742531,
+        "max_row": {
+          "userid": 3271615,
+          "version": "gate_40",
+          "sum_gamerounds": 2640,
+          "retention_1": true,
+          "retention_7": false
+        }
+      }
+    },
+    "overall": {
+      "n": 90189,
+      "mean": 51.8724567297564,
+      "std": 195.05085754200744,
+      "min": 0.0,
+      "p25": 5.0,
+      "median": 16.0,
+      "p75": 51.0,
+      "iqr": 46.0,
+      "max": 49854.0,
+      "total_rounds": 4678325,
+      "zero_count": 3994,
+      "zero_share_pct": 4.42847797403231,
+      "over_1000_count": 116,
+      "over_1000_share_pct": 0.12861878943108362,
+      "max_row": {
+        "userid": 6390605,
+        "version": "gate_30",
+        "sum_gamerounds": 49854,
+        "retention_1": false,
+        "retention_7": true
+      }
+    },
+    "std_ddof": 1,
+    "quantile_method": "linear interpolation (pandas default)",
+    "tail": {
+      "over_100_count": 12385,
+      "over_100_share_pct": 13.732273337103196,
+      "at_most_100_count": 77804,
+      "at_most_100_share_pct": 86.2677266628968,
+      "q995": 623.0599999999977,
+      "over_q995_count": 451,
+      "over_q995_share_pct": 0.5000609830467131,
+      "top_0_5pct_nominal_count": 450.945
+    }
+  }
+}
