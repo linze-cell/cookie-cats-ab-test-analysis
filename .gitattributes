@@ -1,0 +1,11 @@
+# 数据文件保持原始字节，避免 Windows Git 的 CRLF 转换改变 SHA-256
+*.csv -text
+*.png binary
+*.jpg binary
+*.jpeg binary
+
+# 文本文件统一 LF
+*.py text eol=lf
+*.md text eol=lf
+*.ipynb text eol=lf
+*.txt text eol=lf
