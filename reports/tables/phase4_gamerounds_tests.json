@@ -1,0 +1,707 @@
+{
+  "meta": {
+    "metric": "sum_gamerounds",
+    "metric_role": "secondary behavioral count metric; not in the confirmatory primary retention family",
+    "n_players": 90189,
+    "direction": "mean/t tests use gate_40 minus gate_30; Mann-Whitney x=gate_40, y=gate_30, negative rank-biserial = gate_40 tends lower",
+    "primary_analysis": "full data, two-sided Mann-Whitney U; all trimming/subset results are sensitivity or exploratory only",
+    "alpha": 0.05,
+    "n_boot": 10000,
+    "seed": 42,
+    "std_ddof": 1,
+    "quantile_method": "linear (numpy default)",
+    "trim_rules": {
+      "excluding_over_1000": "remove sum_gamerounds > 1000 (strictly greater) in both groups",
+      "q995_overall_threshold": 623.0599999999977,
+      "top_0_5pct_overall_rule": "remove observed sum_gamerounds > full-sample 99.5th percentile",
+      "q995_gate30_threshold": 614.5049999999974,
+      "q995_gate40_threshold": 633.0,
+      "top_0_5pct_within_group_rule": "remove each group's observations > that group's own 99.5th percentile",
+      "exploratory_active_rule": "sum_gamerounds > 0 (played at least one round); post hoc exploratory only"
+    },
+    "multiplicity_note": "Gamerounds is secondary/exploratory; p-values are nominal, no confirmatory claim, and borderline trim results must not be cherry-picked."
+  },
+  "populations": {
+    "full": {
+      "role": "PRIMARY secondary-metric analysis: all players, two-sided Mann-Whitney U; no exclusions",
+      "n_gate_30": 44700,
+      "n_gate_40": 45489,
+      "removed_gate_30": 0,
+      "removed_gate_40": 0,
+      "removed_total": 0,
+      "groups": {
+        "gate_30": {
+          "n": 44700,
+          "mean": 52.45626398210291,
+          "std": 256.7164231160407,
+          "min": 0.0,
+          "p25": 5.0,
+          "median": 17.0,
+          "p75": 50.0,
+          "max": 49854.0,
+          "zero_count": 1937,
+          "zero_share_pct": 4.333333333333334,
+          "over_1000_count": 53
+        },
+        "gate_40": {
+          "n": 45489,
+          "mean": 51.29877552814966,
+          "std": 103.29441621652788,
+          "min": 0.0,
+          "p25": 5.0,
+          "median": 16.0,
+          "p75": 52.0,
+          "max": 2640.0,
+          "zero_count": 2057,
+          "zero_share_pct": 4.521972344962518,
+          "over_1000_count": 63
+        }
+      },
+      "mean_diff_gate_40_minus_gate_30": -1.157488453953249,
+      "median_diff_gate_40_minus_gate_30": -1.0,
+      "mann_whitney": {
+        "test": "Mann-Whitney U test (two-sided unless alternative says otherwise)",
+        "alternative": "two-sided",
+        "direction": "x minus y; positive/above-0.5 effect means x tends to have larger values",
+        "n1": 45489,
+        "n2": 44700,
+        "U": 1009027049.5,
+        "U_group1": 1009027049.5,
+        "U_group2": 1024331250.5,
+        "p_value": 0.05020880772044255,
+        "z_continuity_corrected": -1.958180744791775,
+        "z_from_p": -1.9581807447917752,
+        "prob_superiority": 0.49623671809341224,
+        "prob_superiority_pp": 49.623671809341225,
+        "rank_biserial": -0.007526563813175513,
+        "ties_present": true,
+        "n_unique_combined": 942,
+        "z_note": "z uses tie-corrected variance and 0.5 continuity correction; scipy large-sample default"
+      },
+      "welch_t": {
+        "test": "Welch two-sample t-test (unequal variances), supporting only",
+        "direction": "x minus y",
+        "alpha": 0.05,
+        "n1": 45489,
+        "n2": 44700,
+        "mean1": 51.29877552814966,
+        "mean2": 52.45626398210291,
+        "mean_diff": -1.157488453953249,
+        "sd1": 103.29441621652788,
+        "sd2": 256.7164231160407,
+        "statistic": -0.885437433127067,
+        "t": -0.885437433127067,
+        "dof": 58595.481422574,
+        "p_value": 0.37592438409326173,
+        "ci_low": -3.7197051164946457,
+        "ci_high": 1.4047282085881476,
+        "cohens_d_pooled": -0.005934283736779187,
+        "hedges_g": -0.005934234386815888,
+        "effect_note": "raw mean difference is the original-scale effect; Hedges g uses pooled SD with small-sample correction"
+      },
+      "bootstrap": {
+        "method": "within-group nonparametric bootstrap via multinomial resampling of observed values; equivalent to case resampling",
+        "direction": "mean_diff = mean(x) - mean(y); rank_biserial/U_x: positive means x tends larger",
+        "n_x": 45489,
+        "n_y": 44700,
+        "n_boot": 10000,
+        "seed": 42,
+        "alpha": 0.05,
+        "percentiles": [
+          2.5,
+          97.5
+        ],
+        "mean_diff": {
+          "observed": -1.157488453953249,
+          "boot_mean": -1.1539449445904837,
+          "bias": 0.0035435093627653735,
+          "boot_se": 1.3090044550323527,
+          "ci_low": -4.045441628044599,
+          "ci_high": 1.0089773993594702
+        },
+        "rank_biserial": {
+          "observed": -0.007526563813175513,
+          "boot_mean": -0.007436518515108724,
+          "boot_se": 0.0038294182541317376,
+          "ci_low": -0.014982354733054187,
+          "ci_high": 3.911005256630427e-06
+        },
+        "prob_superiority": {
+          "observed": 0.49623671809341224,
+          "boot_mean": 0.49628174074244563,
+          "boot_se": 0.0019147091270658688,
+          "ci_low": 0.4925088226334729,
+          "ci_high": 0.5000019555026283
+        }
+      },
+      "consistency_checks": {
+        "U_groups_sum_to_n1n2": true,
+        "bootstrap_observed_rank_matches_U": true,
+        "bootstrap_observed_mean_matches": true
+      },
+      "all_consistency_checks_passed": true
+    },
+    "excluding_over_1000": {
+      "role": "SENSITIVITY: remove players with sum_gamerounds > 1000 in each group",
+      "n_gate_30": 44647,
+      "n_gate_40": 45426,
+      "removed_gate_30": 53,
+      "removed_gate_40": 63,
+      "removed_total": 116,
+      "groups": {
+        "gate_30": {
+          "n": 44647,
+          "mean": 49.82578896678388,
+          "std": 90.98848857291651,
+          "min": 0.0,
+          "p25": 5.0,
+          "median": 17.0,
+          "p75": 50.0,
+          "max": 997.0,
+          "zero_count": 1937,
+          "zero_share_pct": 4.338477389298273,
+          "over_1000_count": 0
+        },
+        "gate_40": {
+          "n": 45426,
+          "mean": 49.52960859419716,
+          "std": 90.89758450006174,
+          "min": 0.0,
+          "p25": 5.0,
+          "median": 16.0,
+          "p75": 52.0,
+          "max": 1000.0,
+          "zero_count": 2057,
+          "zero_share_pct": 4.528243737066878,
+          "over_1000_count": 0
+        }
+      },
+      "mean_diff_gate_40_minus_gate_30": -0.2961803725867256,
+      "median_diff_gate_40_minus_gate_30": -1.0,
+      "mann_whitney": {
+        "test": "Mann-Whitney U test (two-sided unless alternative says otherwise)",
+        "alternative": "two-sided",
+        "direction": "x minus y; positive/above-0.5 effect means x tends to have larger values",
+        "n1": 45426,
+        "n2": 44647,
+        "U": 1006212716.5,
+        "U_group1": 1006212716.5,
+        "U_group2": 1021921905.5,
+        "p_value": 0.044021658498393616,
+        "z_continuity_corrected": -2.0138845262511538,
+        "z_from_p": -2.0138845262511538,
+        "prob_superiority": 0.49612718287297203,
+        "prob_superiority_pp": 49.612718287297206,
+        "rank_biserial": -0.007745634254055944,
+        "ties_present": true,
+        "n_unique_combined": 834,
+        "z_note": "z uses tie-corrected variance and 0.5 continuity correction; scipy large-sample default"
+      },
+      "welch_t": {
+        "test": "Welch two-sample t-test (unequal variances), supporting only",
+        "direction": "x minus y",
+        "alpha": 0.05,
+        "n1": 45426,
+        "n2": 44647,
+        "mean1": 49.52960859419716,
+        "mean2": 49.82578896678388,
+        "mean_diff": -0.2961803725867256,
+        "sd1": 90.89758450006174,
+        "sd2": 90.98848857291651,
+        "statistic": -0.4886928312471898,
+        "t": -0.4886928312471898,
+        "dof": 90040.85463580988,
+        "p_value": 0.6250603700304768,
+        "ci_low": -1.4840649281424747,
+        "ci_high": 0.8917041829690235,
+        "cohens_d_pooled": -0.0032567816858476628,
+        "hedges_g": -0.0032567545673184576,
+        "effect_note": "raw mean difference is the original-scale effect; Hedges g uses pooled SD with small-sample correction"
+      },
+      "bootstrap": {
+        "method": "within-group nonparametric bootstrap via multinomial resampling of observed values; equivalent to case resampling",
+        "direction": "mean_diff = mean(x) - mean(y); rank_biserial/U_x: positive means x tends larger",
+        "n_x": 45426,
+        "n_y": 44647,
+        "n_boot": 10000,
+        "seed": 42,
+        "alpha": 0.05,
+        "percentiles": [
+          2.5,
+          97.5
+        ],
+        "mean_diff": {
+          "observed": -0.2961803725867256,
+          "boot_mean": -0.29539479827340576,
+          "bias": 0.0007855743133198256,
+          "boot_se": 0.6079458841673252,
+          "ci_low": -1.4737974828822789,
+          "ci_high": 0.9048447273511399
+        },
+        "rank_biserial": {
+          "observed": -0.007745634254055944,
+          "boot_mean": -0.007754923040015044,
+          "boot_se": 0.00385902552180526,
+          "ci_low": -0.015253116257388151,
+          "ci_high": -0.00014478963665159883
+        },
+        "prob_superiority": {
+          "observed": 0.49612718287297203,
+          "boot_mean": 0.49612253847999244,
+          "boot_se": 0.00192951276090263,
+          "ci_low": 0.49237344187130594,
+          "ci_high": 0.49992760518167423
+        }
+      },
+      "consistency_checks": {
+        "U_groups_sum_to_n1n2": true,
+        "bootstrap_observed_rank_matches_U": true,
+        "bootstrap_observed_mean_matches": true
+      },
+      "all_consistency_checks_passed": true
+    },
+    "trimmed_top_0_5pct_overall": {
+      "role": "SENSITIVITY: remove the top 0.5% of the full sample by rounds (global P99.5 cutoff)",
+      "n_gate_30": 44487,
+      "n_gate_40": 45251,
+      "removed_gate_30": 213,
+      "removed_gate_40": 238,
+      "removed_total": 451,
+      "groups": {
+        "gate_30": {
+          "n": 44487,
+          "mean": 47.31593499224493,
+          "std": 80.73817799586448,
+          "min": 0.0,
+          "p25": 5.0,
+          "median": 17.0,
+          "p75": 49.0,
+          "max": 623.0,
+          "zero_count": 1937,
+          "zero_share_pct": 4.354080967473644,
+          "over_1000_count": 0
+        },
+        "gate_40": {
+          "n": 45251,
+          "mean": 46.78426996088484,
+          "std": 79.37526119236384,
+          "min": 0.0,
+          "p25": 5.0,
+          "median": 16.0,
+          "p75": 51.0,
+          "max": 623.0,
+          "zero_count": 2057,
+          "zero_share_pct": 4.545755894897351,
+          "over_1000_count": 0
+        }
+      },
+      "mean_diff_gate_40_minus_gate_30": -0.5316650313600846,
+      "median_diff_gate_40_minus_gate_30": -1.0,
+      "mann_whitney": {
+        "test": "Mann-Whitney U test (two-sided unless alternative says otherwise)",
+        "alternative": "two-sided",
+        "direction": "x minus y; positive/above-0.5 effect means x tends to have larger values",
+        "n1": 45251,
+        "n2": 44487,
+        "U": 998412528.0,
+        "U_group1": 998412528.0,
+        "U_group2": 1014668709.0,
+        "p_value": 0.03610925844007693,
+        "z_continuity_corrected": -2.095694969048212,
+        "z_from_p": -2.095694969048212,
+        "prob_superiority": 0.49596236339070304,
+        "prob_superiority_pp": 49.5962363390703,
+        "rank_biserial": -0.008075273218593915,
+        "ties_present": true,
+        "n_unique_combined": 622,
+        "z_note": "z uses tie-corrected variance and 0.5 continuity correction; scipy large-sample default"
+      },
+      "welch_t": {
+        "test": "Welch two-sample t-test (unequal variances), supporting only",
+        "direction": "x minus y",
+        "alpha": 0.05,
+        "n1": 45251,
+        "n2": 44487,
+        "mean1": 46.78426996088484,
+        "mean2": 47.31593499224493,
+        "mean_diff": -0.5316650313600846,
+        "sd1": 79.37526119236384,
+        "sd2": 80.73817799586448,
+        "statistic": -0.9945704730103491,
+        "t": -0.9945704730103491,
+        "dof": 89632.0911579693,
+        "p_value": 0.3199478991212055,
+        "ci_low": -1.579412187767928,
+        "ci_high": 0.5160821250477587,
+        "cohens_d_pooled": -0.006641345088849972,
+        "hedges_g": -0.006641289581331323,
+        "effect_note": "raw mean difference is the original-scale effect; Hedges g uses pooled SD with small-sample correction"
+      },
+      "bootstrap": {
+        "method": "within-group nonparametric bootstrap via multinomial resampling of observed values; equivalent to case resampling",
+        "direction": "mean_diff = mean(x) - mean(y); rank_biserial/U_x: positive means x tends larger",
+        "n_x": 45251,
+        "n_y": 44487,
+        "n_boot": 10000,
+        "seed": 42,
+        "alpha": 0.05,
+        "percentiles": [
+          2.5,
+          97.5
+        ],
+        "mean_diff": {
+          "observed": -0.5316650313600846,
+          "boot_mean": -0.5319519062239911,
+          "bias": -0.0002868748639065499,
+          "boot_se": 0.5388509548422422,
+          "ci_low": -1.5914524266662748,
+          "ci_high": 0.5338013868364325
+        },
+        "rank_biserial": {
+          "observed": -0.008075273218593915,
+          "boot_mean": -0.007998751996415334,
+          "boot_se": 0.00388047025644555,
+          "ci_low": -0.015555670779420175,
+          "ci_high": -0.0003671185675057262
+        },
+        "prob_superiority": {
+          "observed": 0.49596236339070304,
+          "boot_mean": 0.4960006240017923,
+          "boot_se": 0.001940235128222775,
+          "ci_low": 0.4922221646102899,
+          "ci_high": 0.49981644071624715
+        }
+      },
+      "consistency_checks": {
+        "U_groups_sum_to_n1n2": true,
+        "bootstrap_observed_rank_matches_U": true,
+        "bootstrap_observed_mean_matches": true
+      },
+      "all_consistency_checks_passed": true
+    },
+    "trimmed_top_0_5pct_within_group": {
+      "role": "SENSITIVITY (additional): remove the top 0.5% separately inside each group",
+      "n_gate_30": 44476,
+      "n_gate_40": 45262,
+      "removed_gate_30": 224,
+      "removed_gate_40": 227,
+      "removed_total": 451,
+      "groups": {
+        "gate_30": {
+          "n": 44476,
+          "mean": 47.174633510207755,
+          "std": 80.24657764442722,
+          "min": 0.0,
+          "p25": 5.0,
+          "median": 17.0,
+          "p75": 49.0,
+          "max": 614.0,
+          "zero_count": 1937,
+          "zero_share_pct": 4.355157837935066,
+          "over_1000_count": 0
+        },
+        "gate_40": {
+          "n": 45262,
+          "mean": 46.92569926207415,
+          "std": 79.88234553449858,
+          "min": 0.0,
+          "p25": 5.0,
+          "median": 16.0,
+          "p75": 51.0,
+          "max": 633.0,
+          "zero_count": 2057,
+          "zero_share_pct": 4.544651142238522,
+          "over_1000_count": 0
+        }
+      },
+      "mean_diff_gate_40_minus_gate_30": -0.2489342481336081,
+      "median_diff_gate_40_minus_gate_30": -1.0,
+      "mann_whitney": {
+        "test": "Mann-Whitney U test (two-sided unless alternative says otherwise)",
+        "alternative": "two-sided",
+        "direction": "x minus y; positive/above-0.5 effect means x tends to have larger values",
+        "n1": 45262,
+        "n2": 44476,
+        "U": 998901723.5,
+        "U_group1": 998901723.5,
+        "U_group2": 1014170988.5,
+        "p_value": 0.049014091688999194,
+        "z_continuity_corrected": -1.9684690685215103,
+        "z_from_p": -1.9684690685215105,
+        "prob_superiority": 0.49620747305624396,
+        "prob_superiority_pp": 49.6207473056244,
+        "rank_biserial": -0.007585053887512072,
+        "ties_present": true,
+        "n_unique_combined": 624,
+        "z_note": "z uses tie-corrected variance and 0.5 continuity correction; scipy large-sample default"
+      },
+      "welch_t": {
+        "test": "Welch two-sample t-test (unequal variances), supporting only",
+        "direction": "x minus y",
+        "alpha": 0.05,
+        "n1": 45262,
+        "n2": 44476,
+        "mean1": 46.92569926207415,
+        "mean2": 47.174633510207755,
+        "mean_diff": -0.2489342481336081,
+        "sd1": 79.88234553449858,
+        "sd2": 80.24657764442722,
+        "statistic": -0.4656682469156402,
+        "t": -0.4656682469156402,
+        "dof": 89692.32257141842,
+        "p_value": 0.6414541149365368,
+        "ci_low": -1.296694640298129,
+        "ci_high": 0.7988261440309128,
+        "cohens_d_pooled": -0.003109226727453911,
+        "hedges_g": -0.003109200740931866,
+        "effect_note": "raw mean difference is the original-scale effect; Hedges g uses pooled SD with small-sample correction"
+      },
+      "bootstrap": {
+        "method": "within-group nonparametric bootstrap via multinomial resampling of observed values; equivalent to case resampling",
+        "direction": "mean_diff = mean(x) - mean(y); rank_biserial/U_x: positive means x tends larger",
+        "n_x": 45262,
+        "n_y": 44476,
+        "n_boot": 10000,
+        "seed": 42,
+        "alpha": 0.05,
+        "percentiles": [
+          2.5,
+          97.5
+        ],
+        "mean_diff": {
+          "observed": -0.2489342481336081,
+          "boot_mean": -0.25983979343096875,
+          "bias": -0.010905545297360653,
+          "boot_se": 0.5347671479299136,
+          "ci_low": -1.3036356139578935,
+          "ci_high": 0.7827928599679921
+        },
+        "rank_biserial": {
+          "observed": -0.007585053887512072,
+          "boot_mean": -0.007593218123459417,
+          "boot_se": 0.0038688376949367557,
+          "ci_low": -0.015046633695564155,
+          "ci_high": -5.053736975993938e-05
+        },
+        "prob_superiority": {
+          "observed": 0.49620747305624396,
+          "boot_mean": 0.49620339093827026,
+          "boot_se": 0.0019344188474683778,
+          "ci_low": 0.49247668315221793,
+          "ci_high": 0.49997473131512005
+        }
+      },
+      "consistency_checks": {
+        "U_groups_sum_to_n1n2": true,
+        "bootstrap_observed_rank_matches_U": true,
+        "bootstrap_observed_mean_matches": true
+      },
+      "all_consistency_checks_passed": true
+    },
+    "exploratory_players_with_gt0_rounds": {
+      "role": "EXPLORATORY POST HOC ONLY: players who played at least one round; not confirmatory",
+      "n_gate_30": 42763,
+      "n_gate_40": 43432,
+      "removed_gate_30": 1937,
+      "removed_gate_40": 2057,
+      "removed_total": 3994,
+      "groups": {
+        "gate_30": {
+          "n": 42763,
+          "mean": 54.832331688609315,
+          "std": 262.2179841617692,
+          "min": 1.0,
+          "p25": 6.0,
+          "median": 18.0,
+          "p75": 53.0,
+          "max": 49854.0,
+          "zero_count": 0,
+          "zero_share_pct": 0.0,
+          "over_1000_count": 53
+        },
+        "gate_40": {
+          "n": 43432,
+          "mean": 53.728356971818016,
+          "std": 105.09301216955197,
+          "min": 1.0,
+          "p25": 6.0,
+          "median": 18.0,
+          "p75": 55.0,
+          "max": 2640.0,
+          "zero_count": 0,
+          "zero_share_pct": 0.0,
+          "over_1000_count": 63
+        }
+      },
+      "mean_diff_gate_40_minus_gate_30": -1.1039747167912992,
+      "median_diff_gate_40_minus_gate_30": 0.0,
+      "mann_whitney": {
+        "test": "Mann-Whitney U test (two-sided unless alternative says otherwise)",
+        "alternative": "two-sided",
+        "direction": "x minus y; positive/above-0.5 effect means x tends to have larger values",
+        "n1": 43432,
+        "n2": 42763,
+        "U": 922907061.0,
+        "U_group1": 922907061.0,
+        "U_group2": 934375555.0,
+        "p_value": 0.11628458958498972,
+        "z_continuity_corrected": -1.570561280855714,
+        "z_from_p": -1.5705612808557137,
+        "prob_superiority": 0.4969125608829798,
+        "prob_superiority_pp": 49.69125608829798,
+        "rank_biserial": -0.006174878234040393,
+        "ties_present": true,
+        "n_unique_combined": 941,
+        "z_note": "z uses tie-corrected variance and 0.5 continuity correction; scipy large-sample default"
+      },
+      "welch_t": {
+        "test": "Welch two-sample t-test (unequal variances), supporting only",
+        "direction": "x minus y",
+        "alpha": 0.05,
+        "n1": 43432,
+        "n2": 42763,
+        "mean1": 53.728356971818016,
+        "mean2": 54.832331688609315,
+        "mean_diff": -1.1039747167912992,
+        "sd1": 105.09301216955197,
+        "sd2": 262.2179841617692,
+        "statistic": -0.8089981327227868,
+        "t": -0.8089981327227868,
+        "dof": 55978.96531932149,
+        "p_value": 0.4185196586393875,
+        "ci_low": -3.7786378369648803,
+        "ci_high": 1.5706884033822819,
+        "cohens_d_pooled": -0.005542265978154568,
+        "hedges_g": -0.005542217752526732,
+        "effect_note": "raw mean difference is the original-scale effect; Hedges g uses pooled SD with small-sample correction"
+      },
+      "bootstrap": {
+        "method": "within-group nonparametric bootstrap via multinomial resampling of observed values; equivalent to case resampling",
+        "direction": "mean_diff = mean(x) - mean(y); rank_biserial/U_x: positive means x tends larger",
+        "n_x": 43432,
+        "n_y": 42763,
+        "n_boot": 10000,
+        "seed": 42,
+        "alpha": 0.05,
+        "percentiles": [
+          2.5,
+          97.5
+        ],
+        "mean_diff": {
+          "observed": -1.1039747167912992,
+          "boot_mean": -1.1007466173593907,
+          "bias": 0.0032280994319084932,
+          "boot_se": 1.3653503349028302,
+          "ci_low": -4.110872112704363,
+          "ci_high": 1.111339769897459
+        },
+        "rank_biserial": {
+          "observed": -0.006174878234040393,
+          "boot_mean": -0.006120932507559743,
+          "boot_se": 0.003971547087032865,
+          "ci_low": -0.013883870447533406,
+          "ci_high": 0.0016174123012413406
+        },
+        "prob_superiority": {
+          "observed": 0.4969125608829798,
+          "boot_mean": 0.49693953374622013,
+          "boot_se": 0.0019857735435164325,
+          "ci_low": 0.4930580647762333,
+          "ci_high": 0.5008087061506207
+        }
+      },
+      "consistency_checks": {
+        "U_groups_sum_to_n1n2": true,
+        "bootstrap_observed_rank_matches_U": true,
+        "bootstrap_observed_mean_matches": true
+      },
+      "all_consistency_checks_passed": true
+    }
+  },
+  "zero_rounds": {
+    "role": "secondary zero-inflation check; gate_40 as group1 so positive difference/z = more zero-round players in gate_40",
+    "direction": "gate_40 minus gate_30",
+    "alpha": 0.05,
+    "groups": {
+      "gate_30": {
+        "n": 44700,
+        "zero_count": 1937,
+        "zero_share": 0.043333333333333335,
+        "zero_share_pct": 4.333333333333334
+      },
+      "gate_40": {
+        "n": 45489,
+        "zero_count": 2057,
+        "zero_share": 0.04521972344962518,
+        "zero_share_pct": 4.521972344962518
+      }
+    },
+    "diff_zero_share": 0.0018863901162918459,
+    "diff_pp": 0.1886390116291846,
+    "relative_lift_pct": 4.35320796067349,
+    "z_test": {
+      "test": "two-proportion pooled z-test",
+      "z": 1.376797875619883,
+      "p_value": 0.1685747478398748,
+      "alternative": "two-sided",
+      "count": [
+        2057,
+        1937
+      ],
+      "nobs": [
+        45489,
+        44700
+      ],
+      "rates": [
+        0.04521972344962518,
+        0.043333333333333335
+      ],
+      "pooled_rate": 0.0442847797403231,
+      "direction": "group1 minus group2; positive z means group1 has the higher rate"
+    },
+    "ci_wald": {
+      "method": "wald",
+      "alpha": 0.05,
+      "confidence_level": 0.95,
+      "direction": "p1 minus p2",
+      "successes1": 2057,
+      "n1": 45489,
+      "successes2": 1937,
+      "n2": 44700,
+      "p1": 0.04521972344962518,
+      "p2": 0.043333333333333335,
+      "diff": 0.0018863901162918459,
+      "diff_pp": 0.1886390116291846,
+      "lower": -0.0007985071031288097,
+      "upper": 0.0045712873357125015,
+      "lower_pp": -0.07985071031288096,
+      "upper_pp": 0.45712873357125017
+    },
+    "ci_newcombe": {
+      "method": "newcomb",
+      "alpha": 0.05,
+      "confidence_level": 0.95,
+      "direction": "p1 minus p2",
+      "successes1": 2057,
+      "n1": 45489,
+      "successes2": 1937,
+      "n2": 44700,
+      "p1": 0.04521972344962518,
+      "p2": 0.043333333333333335,
+      "diff": 0.0018863901162918459,
+      "diff_pp": 0.1886390116291846,
+      "lower": -0.0007997919388554784,
+      "upper": 0.004572019035955216,
+      "lower_pp": -0.07997919388554783,
+      "upper_pp": 0.45720190359552165
+    },
+    "cohens_h": {
+      "cohens_h": 0.009170701051954111,
+      "abs_h": 0.009170701051954111,
+      "magnitude": "negligible",
+      "direction": "p1 minus p2",
+      "benchmark": "Cohen's conventional thresholds: |h| < 0.2 negligible, < 0.5 small, < 0.8 medium, else large"
+    }
+  },
+  "all_consistency_checks_passed": true
+}

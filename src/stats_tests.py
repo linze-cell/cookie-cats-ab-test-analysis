@@ -10,7 +10,7 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 import numpy as np
-from scipy.stats import chi2_contingency, chisquare
+from scipy.stats import chi2_contingency, chisquare, mannwhitneyu, norm, ttest_ind
 from statsmodels.stats.proportion import (
     confint_proportions_2indep,
     proportion_confint,
@@ -309,4 +309,214 @@ def bonferroni_correction(
         "alpha_per_test": float(alpha_per_test),
         "tests": tests,
         "any_reject": any(t["reject_h0"] for t in tests.values()),
+    }
+
+
+def mann_whitney_analysis(
+    x: Sequence[float], y: Sequence[float], alternative: str = "two-sided"
+) -> dict[str, Any]:
+    """Mann-Whitney U with tie-corrected normal approximation and rank effect size.
+
+    ``x`` 是 group1，``y`` 是 group2。返回的 ``U`` 对应 group1（X 的样本
+    更偏向高值时 U 更大）。对计数/有序数据这类重尾指标，以秩比较两组
+    分布，不依赖均值。
+
+    效应量：
+    - ``prob_superiority = U / (n1*n2)``，即随机抽一个 X 与一个 Y，
+      P(X > Y) + 0.5*P(X = Y) 的估计；
+    - ``rank_biserial = 2*prob_superiority - 1``，正值表示 X 倾向更大。
+
+    大样本且存在大量并列值时，SciPy 默认使用带并列值校正和连续性校正的
+    渐近正态近似；这里同时返回与该 p 值一致的 z。
+    """
+    xa = np.asarray(x, dtype=float)
+    ya = np.asarray(y, dtype=float)
+    if xa.ndim != 1 or ya.ndim != 1 or xa.size == 0 or ya.size == 0:
+        raise ValueError("x、y 必须是非空一维数组")
+    if not (np.all(np.isfinite(xa)) and np.all(np.isfinite(ya))):
+        raise ValueError("x、y 不能含缺失或无穷值")
+    result = mannwhitneyu(xa, ya, alternative=alternative)
+    u1 = float(result.statistic)
+    p_value = float(result.pvalue)
+    n1, n2 = int(xa.size), int(ya.size)
+    pairs = n1 * n2
+    prob = u1 / pairs
+
+    # Tie-corrected variance of U under H0 and continuity-corrected z.
+    both = np.concatenate([xa, ya])
+    total_n = n1 + n2
+    _, tie_counts = np.unique(both, return_counts=True)
+    tie_term = float(np.sum(tie_counts.astype(float) ** 3 - tie_counts.astype(float)))
+    var_u = pairs / 12 * ((total_n + 1) - tie_term / (total_n * (total_n - 1)))
+    mu = pairs / 2
+    delta = u1 - mu
+    if delta == 0 or var_u <= 0:
+        z_cc = 0.0
+    else:
+        z_cc = float((delta - 0.5 * np.sign(delta)) / np.sqrt(var_u))
+    # Guard against scipy switching to an exact p-value for tiny samples.
+    z_from_p = float(np.sign(delta) * norm.isf(p_value / 2)) if 0 < p_value < 1 else None
+    return {
+        "test": "Mann-Whitney U test (two-sided unless alternative says otherwise)",
+        "alternative": alternative,
+        "direction": "x minus y; positive/above-0.5 effect means x tends to have larger values",
+        "n1": n1,
+        "n2": n2,
+        "U": u1,
+        "U_group1": u1,
+        "U_group2": pairs - u1,
+        "p_value": p_value,
+        "z_continuity_corrected": z_cc,
+        "z_from_p": z_from_p,
+        "prob_superiority": float(prob),
+        "prob_superiority_pp": float(prob * 100),
+        "rank_biserial": float(2 * prob - 1),
+        "ties_present": bool(np.any(tie_counts > 1)),
+        "n_unique_combined": int(tie_counts.size),
+        "z_note": "z uses tie-corrected variance and 0.5 continuity correction; scipy large-sample default",
+    }
+
+
+def welch_mean_diff_test(
+    x: Sequence[float], y: Sequence[float], alpha: float = 0.05
+) -> dict[str, Any]:
+    """Welch t-test for a mean difference (supporting analysis for counts).
+
+    方向 x − y。计数指标重尾，Welch 检验只作大样本下的辅助对账；均值差
+    的 95% CI 与标准化效应 Cohen's d / Hedges g 一并返回。
+    """
+    xa = np.asarray(x, dtype=float)
+    ya = np.asarray(y, dtype=float)
+    if xa.size < 2 or ya.size < 2:
+        raise ValueError("每组至少需要两个观测")
+    if not (0 < alpha < 1):
+        raise ValueError("alpha 必须在 (0, 1) 内")
+    res = ttest_ind(xa, ya, equal_var=False)
+    ci = res.confidence_interval(confidence_level=1 - alpha)
+    n1, n2 = int(xa.size), int(ya.size)
+    s1, s2 = float(xa.std(ddof=1)), float(ya.std(ddof=1))
+    m1, m2 = float(xa.mean()), float(ya.mean())
+    diff = m1 - m2
+    pooled_sd = float(np.sqrt(((n1 - 1) * s1**2 + (n2 - 1) * s2**2) / (n1 + n2 - 2)))
+    d = float(diff / pooled_sd) if pooled_sd > 0 else float("nan")
+    correction = float(1 - 3 / (4 * (n1 + n2) - 9))
+    return {
+        "test": "Welch two-sample t-test (unequal variances), supporting only",
+        "direction": "x minus y",
+        "alpha": float(alpha),
+        "n1": n1,
+        "n2": n2,
+        "mean1": m1,
+        "mean2": m2,
+        "mean_diff": float(diff),
+        "sd1": s1,
+        "sd2": s2,
+        "statistic": float(res.statistic),
+        "t": float(res.statistic),
+        "dof": float(res.df),
+        "p_value": float(res.pvalue),
+        "ci_low": float(ci.low),
+        "ci_high": float(ci.high),
+        "cohens_d_pooled": d,
+        "hedges_g": float(d * correction),
+        "effect_note": "raw mean difference is the original-scale effect; Hedges g uses pooled SD with small-sample correction",
+    }
+
+
+def bootstrap_two_sample_mean_and_rank(
+    x: Sequence[float],
+    y: Sequence[float],
+    *,
+    n_boot: int = 10_000,
+    seed: int = 42,
+    alpha: float = 0.05,
+    chunk_size: int = 1_000,
+) -> dict[str, Any]:
+    """Within-group nonparametric bootstrap for mean difference and rank-biserial.
+
+    对每个组分别有放回重采样原样本量。离散/计数数据下，重采样后的取值频数
+    服从 ``Multinomial(n, empirical frequencies)``，因此按组抽多项分布频数
+    再计算统计量，与逐条 case resampling 同分布且很快。
+
+    方向：x − y 的均值差；rank-biserial 用 U_x，正/负号按 x 相对 y 的高低。
+    百分位 CI 用 2.5%/97.5%；bootstrap 只用于区间与稳健性，不取代 p 值。
+    """
+    xa = np.asarray(x, dtype=float)
+    ya = np.asarray(y, dtype=float)
+    if xa.ndim != 1 or ya.ndim != 1 or xa.size == 0 or ya.size == 0:
+        raise ValueError("x、y 必须是非空一维数组")
+    if n_boot <= 0 or chunk_size <= 0:
+        raise ValueError("n_boot 与 chunk_size 必须为正整数")
+    if not (0 < alpha < 1):
+        raise ValueError("alpha 必须在 (0, 1) 内")
+    nx, ny = int(xa.size), int(ya.size)
+    values = np.unique(np.concatenate([xa, ya]))
+    k = values.size
+    cx = np.bincount(np.searchsorted(values, xa), minlength=k)
+    cy = np.bincount(np.searchsorted(values, ya), minlength=k)
+    px, py = cx / nx, cy / ny
+    rng = np.random.default_rng(seed)
+    mean_diffs: list[np.ndarray] = []
+    rank_eff: list[np.ndarray] = []
+    prob_sup: list[np.ndarray] = []
+    for start in range(0, n_boot, chunk_size):
+        m = min(chunk_size, n_boot - start)
+        bx = rng.multinomial(nx, px, size=m)
+        by = rng.multinomial(ny, py, size=m)
+        mean_x = (bx @ values) / nx
+        mean_y = (by @ values) / ny
+        mean_diffs.append(mean_x - mean_y)
+        less_y = np.cumsum(by, axis=1) - by
+        ux = (bx * (less_y + 0.5 * by)).sum(axis=1)
+        a = ux / (nx * ny)
+        prob_sup.append(a)
+        rank_eff.append(2 * a - 1)
+    md = np.concatenate(mean_diffs)
+    ps = np.concatenate(prob_sup)
+    rb = np.concatenate(rank_eff)
+    lo_p, hi_p = [100 * alpha / 2, 100 * (1 - alpha / 2)]
+
+    observed_md = float(xa.mean() - ya.mean())
+    # Observed U_x via rank formula (average ranks for ties).
+    combined = np.concatenate([xa, ya])
+    ranks = np.empty(combined.size, dtype=float)
+    order = np.argsort(combined, kind="mergesort")
+    sorted_vals = combined[order]
+    boundaries = np.r_[0, np.flatnonzero(np.diff(sorted_vals)) + 1, combined.size]
+    for i in range(boundaries.size - 1):
+        a_i, b_i = boundaries[i], boundaries[i + 1]
+        ranks[order[a_i:b_i]] = (a_i + 1 + b_i) / 2  # average of 1-based ranks
+    ux_obs = float(ranks[:nx].sum() - nx * (nx + 1) / 2)
+    observed_prob = ux_obs / (nx * ny)
+    return {
+        "method": "within-group nonparametric bootstrap via multinomial resampling of observed values; equivalent to case resampling",
+        "direction": "mean_diff = mean(x) - mean(y); rank_biserial/U_x: positive means x tends larger",
+        "n_x": nx,
+        "n_y": ny,
+        "n_boot": int(n_boot),
+        "seed": int(seed),
+        "alpha": float(alpha),
+        "percentiles": [float(lo_p), float(hi_p)],
+        "mean_diff": {
+            "observed": observed_md,
+            "boot_mean": float(md.mean()),
+            "bias": float(md.mean() - observed_md),
+            "boot_se": float(md.std(ddof=1)),
+            "ci_low": float(np.percentile(md, lo_p)),
+            "ci_high": float(np.percentile(md, hi_p)),
+        },
+        "rank_biserial": {
+            "observed": float(2 * observed_prob - 1),
+            "boot_mean": float(rb.mean()),
+            "boot_se": float(rb.std(ddof=1)),
+            "ci_low": float(np.percentile(rb, lo_p)),
+            "ci_high": float(np.percentile(rb, hi_p)),
+        },
+        "prob_superiority": {
+            "observed": float(observed_prob),
+            "boot_mean": float(ps.mean()),
+            "boot_se": float(ps.std(ddof=1)),
+            "ci_low": float(np.percentile(ps, lo_p)),
+            "ci_high": float(np.percentile(ps, hi_p)),
+        },
     }
