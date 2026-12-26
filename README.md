@@ -4,7 +4,7 @@
 
 > **个人项目 · 开源项目复现与改进**。参考 [DataCamp project 184](https://www.datacamp.com/projects/184) 与 [ryanschaub/Mobile-Games-A-B-Testing-with-Cookie-Cats](https://github.com/ryanschaub/Mobile-Games-A-B-Testing-with-Cookie-Cats) 的实现思路；**代码与文档全部自写**，只复用公开 CSV，不直接搬运参考 notebook 代码。数据来自 Tactile Entertainment 的真实 A/B 实验，不是本人采集。
 
-**状态：项目全部完成（阶段 0–7）：** 分析、报告、图表、notebook 与测试全部交付；个人简历条目与面试准备材料单独保存在本地工作区（未放入公开仓库）。
+**状态：项目全部完成（阶段 0–7）：** 分析、报告、图表、notebook 与测试全部交付；。
 
 [完整报告](reports/ab_test_report.md) · [可执行 notebook](notebooks/01_ab_test_analysis.ipynb) · [指标口径字典](docs/metric_definitions.md) · [数据与校验](data/README.md) · [业务建议与局限](reports/05_business_recommendations.md)
 
