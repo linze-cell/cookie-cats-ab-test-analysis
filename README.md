@@ -4,7 +4,7 @@
 
 > **个人项目 · 开源项目复现与改进**。参考 [DataCamp project 184](https://www.datacamp.com/projects/184) 与 [ryanschaub/Mobile-Games-A-B-Testing-with-Cookie-Cats](https://github.com/ryanschaub/Mobile-Games-A-B-Testing-with-Cookie-Cats) 的实现思路；**代码与文档全部自写**，只复用公开 CSV，不直接搬运参考 notebook 代码。数据来自 Tactile Entertainment 的真实 A/B 实验，不是本人采集。
 
-**状态：分析、报告、图表、notebook 与测试全部完成（阶段 0–6）；简历与面试准备见后续阶段产出。**
+**状态：项目全部完成（阶段 0–7）：** 分析、报告、图表、notebook 与测试全部交付；个人简历条目与面试准备材料单独保存在本地工作区（未放入公开仓库）。
 
 [完整报告](reports/ab_test_report.md) · [可执行 notebook](notebooks/01_ab_test_analysis.ipynb) · [指标口径字典](docs/metric_definitions.md) · [数据与校验](data/README.md) · [业务建议与局限](reports/05_business_recommendations.md)
 
@@ -123,7 +123,7 @@ cookie-cats-ab-test-analysis/
 
 ## 环境与可复现性说明
 
-- 所有数字由自己实跑得到：数据审计 11 项检查全通过；bootstrap 用 `numpy.random.default_rng(42)`，`src.run_all` 两次运行输出确定性一致；脚本内含 `z²=χ²`、p 值一致、`U40+U30=n40×n30`、bootstrap 观测值匹配等断言；12 个 `unittest` 全通过。完整精度以 [`reports/tables/`](reports/tables/) 的 JSON 为准，报告是四舍五入后的叙述。
+- 所有数字由自己实跑得到：数据审计 10 项检查全通过；bootstrap 用 `numpy.random.default_rng(42)`，`src.run_all` 两次运行输出确定性一致；脚本内含 `z²=χ²`、p 值一致、`U40+U30=n40×n30`、bootstrap 观测值匹配等断言；12 个 `unittest` 全通过。完整精度以 [`reports/tables/`](reports/tables/) 的 JSON 为准，报告是四舍五入后的叙述。
 - Bootstrap 只用于 CI 交叉验证/稳健性；双侧 p 值以解析 z 检验为准。单组 Wilson CI 是描述性误差棒，不是差值 CI。
 - 本机安装时曾遇 `pip` 依赖解析卡住，实际使用 `uv`（PyPI 的 uv 轮子）从同一份 `requirements.txt` 的包版本环境安装；`requirements.txt` 由 `.venv` 中 `pip freeze` 生成。普通网络环境按上面三行即可复现；若你的 pip 也慢，可等价改用 `uv pip install -r requirements.txt`。
 - **致谢**：Tactile Entertainment（Cookie Cats 实验与数据）、DataCamp project 184、Kaggle 数据集维护者、ryanschaub 的公开实现思路；所有分析代码与文档为本项目自写，以 MIT 发布。

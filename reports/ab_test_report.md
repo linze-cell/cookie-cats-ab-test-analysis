@@ -39,7 +39,7 @@ Cookie Cats 是一款消除类手游。玩家到达一定关卡时会遇到「�
 | 缺失 / 重复 | 5 列缺失均 0；`userid` 有 90,189 个唯一值，重复 0，整行重复 0 |
 | 类型 | `userid` int64、`version` str、`sum_gamerounds` int64、`retention_1/7` bool |
 | 取值合法性 | `version` 仅 `gate_30`、`gate_40`；两个留存列只有 True/False；`sum_gamerounds` 为 ≥0 整数（min 0、max 49,854、负值 0、非整数 0） |
-| 审计脚本 | [`src/load_data.py`](../src/load_data.py)；11 项检查全通过；[数据审计报告](01_data_audit.md) 与 [JSON](tables/phase1_data_audit.json) |
+| 审计脚本 | [`src/load_data.py`](../src/load_data.py)；10 项检查全通过；[数据审计报告](01_data_audit.md) 与 [JSON](tables/phase1_data_audit.json) |
 
 `sum_gamerounds` 重尾明显：0 局 3,994 人（4.43%），>1000 局 116 人（0.13%），最大值 **49,854**（`gate_30` 的 `userid=6390605`）。这些是合法整数记录，主分析不删；只在阶段 4 做敏感性。
 
